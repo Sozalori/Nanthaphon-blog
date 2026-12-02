@@ -15,13 +15,13 @@ export function HeroSection() {
         </div>
   
         <img
-          src="xgfy0xnvyemkklcqodkg.jpg"
-          alt="Author portrait"
+          src="G9FuGsqboAAIChy.png"
+          alt="Sagitto appllo"
           className="object-cover w-full h-96 rounded-2xl md:h-125 md:w-80"
         />
   
         <div className="md:flex-1">
-          <p className="text-sm text-gray-500">-Author</p>
+          <p className="text-sm text-gray-500">-รูปภาพ</p>
           <h2 className="mt-1 text-2xl font-semibold text-gray-900">
             นันทพล ตังวรกุล
           </h2>
