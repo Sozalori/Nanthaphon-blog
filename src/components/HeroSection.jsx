@@ -4,9 +4,9 @@ export function HeroSection() {
       <section className="flex flex-col gap-10 px-6 py-10 md:flex-row md:items-center md:gap-12 md:px-32 md:py-16">
         <div className="md:flex-1 md:text-right">
           <h1 className="text-4xl font-semibold leading-tight text-gray-900 md:text-6xl">
-            ทำยังไงให้สนุก
+            Stay Informed,
             <br />
-            หยิบความสนุกมาจากโลก
+            Stay Inspired
           </h1>
           <p className="mt-6 text-gray-500">
             Discover a World of Knowledge at Your Fingertips. Your Daily Dose of
@@ -21,9 +21,9 @@ export function HeroSection() {
         />
   
         <div className="md:flex-1">
-          <p className="text-sm text-gray-500">-รูปภาพ</p>
+          <p className="text-sm text-gray-500">-Author</p>
           <h2 className="mt-1 text-2xl font-semibold text-gray-900">
-            นันทพล ตังวรกุล
+            Tompson P.
           </h2>
           <p className="mt-4 text-gray-500">
             I am a pet enthusiast and freelance writer who specializes in animal
