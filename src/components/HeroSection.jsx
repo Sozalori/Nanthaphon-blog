@@ -1,41 +1,36 @@
+// props: title, text, buttonText, images (array ของรูป 3 รูป)
+export function HeroSection({ title, text, buttonText, images }) {
+  const tilts = ["-rotate-6", "-translate-y-2", "rotate-6"];
 
-export function HeroSection() {
-    return (
-      <section className="flex flex-col gap-10 px-6 py-10 md:flex-row md:items-center md:gap-12 md:px-32 md:py-16">
-        <div className="md:flex-1 md:text-right">
-          <h1 className="text-4xl font-semibold leading-tight text-gray-900 md:text-6xl">
-            Stay Informed,
-            <br />
-            Stay Inspired
-          </h1>
-          <p className="mt-6 text-gray-500">
-            Discover a World of Knowledge at Your Fingertips. Your Daily Dose of
-            Inspiration and Information.
-          </p>
+  return (
+    <section className="mx-auto max-w-340 px-4 py-10 md:px-8 md:py-16">
+      <div className="grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
+        <div className="max-w-xl">
+          <h1 className="font-display text-display-lg-mobile text-shop-text md:text-display-lg">{title}</h1>
+          <p className="mt-5 max-w-prose text-body-lg text-shop-text-variant">{text}</p>
+          <a
+            href="#fresh-listings"
+            className="mt-8 inline-flex min-h-11 items-center justify-center rounded-xl bg-shop-primary px-6 text-label-lg font-label text-shop-on-primary shadow-sm transition-colors hover:bg-shop-primary-hover"
+          >
+            {buttonText}
+          </a>
         </div>
-  
-        <img
-          src="G9FuGsqboAAIChy.png"
-          alt="Sagitto appllo"
-          className="object-cover w-full h-96 rounded-2xl md:h-125 md:w-80"
-        />
-  
-        <div className="md:flex-1">
-          <p className="text-sm text-gray-500">-Author</p>
-          <h2 className="mt-1 text-2xl font-semibold text-gray-900">
-            Tompson P.
-          </h2>
-          <p className="mt-4 text-gray-500">
-            I am a pet enthusiast and freelance writer who specializes in animal
-            behavior and care. With a deep love for cats, I enjoy sharing insights
-            on feline companionship and wellness.
-          </p>
-          <p className="mt-4 text-gray-500">
-            When I'm not writing, I spend time volunteering at my local animal
-            shelter, helping cats find loving homes.
-          </p>
+
+        <div className="rounded-xl border border-shop-outline bg-shop-card p-6 shadow-sm md:p-10">
+          <div className="grid grid-cols-3 items-center gap-3 py-4 md:gap-5">
+            {images.map((image, index) => (
+              <div
+                key={index}
+                className={`aspect-63/88 overflow-hidden rounded-lg border bg-shop-card-low p-1.5 shadow-sm md:p-2 ${tilts[index]} ${
+                  index === 1 ? "border-shop-gold" : "border-shop-outline"
+                }`}
+              >
+                <img src={image} alt="[Card name] preview" className="h-full w-full rounded-lg object-cover" />
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
-    );
-  }
-  
+      </div>
+    </section>
+  );
+}

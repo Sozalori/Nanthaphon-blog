@@ -1,25 +1,23 @@
-import { Globe, Code, Mail } from "lucide-react";
-
-export function Footer() {
+// props: shopName, links (array ของข้อความ)
+export function Footer({ shopName, links }) {
   return (
-    <footer className="flex flex-col items-center justify-between gap-4 px-6 py-10 bg-[#EFEEEA] md:flex-row md:px-32">
-      <div className="flex items-center gap-4">
-        <span className="text-gray-700">Get in touch</span>
-        <div className="flex items-center gap-3 text-gray-800">
-          <a href="#" aria-label="Website">
-            <Globe size={24} />
-          </a>
-          <a href="#" aria-label="GitHub">
-            <Code size={24} />
-          </a>
-          <a href="#" aria-label="Email">
-            <Mail size={24} />
+    <footer className="mt-auto border-t border-shop-outline bg-shop-card py-8">
+      <div className="mx-auto flex max-w-340 flex-col gap-4 px-4 md:flex-row md:items-center md:justify-between md:px-8">
+        <div className="flex items-center gap-2">
+          <span className="inline-block size-2.5 rounded-full bg-shop-primary" />
+          <span className="text-label-lg font-label text-shop-text">{shopName}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-6">
+          {links.map((link) => (
+            <a key={link} href="#home" className="text-label-md font-label text-shop-text-variant hover:text-shop-text">
+              {link}
+            </a>
+          ))}
+          <a href="#cart" className="text-label-md font-label text-shop-text-variant hover:text-shop-text">
+            Cart
           </a>
         </div>
       </div>
-      <a href="#" className="text-gray-900 underline">
-        Home page
-      </a>
     </footer>
   );
 }
