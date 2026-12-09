@@ -1,14 +1,11 @@
 import battleSpirits from "../assets/battle-spirits.jpg";
 import vanguard from "../assets/vanguard.jpg";
+import imgCard1 from "../assets/BS77-X01.jpg";
+import imgRare from "../assets/26RBS03-X03.jpg";
+import imgCard2 from "../assets/DZ-BT17-010-RRR_29.jpg";
 
 // ข้อมูลร้านและสินค้าทั้งหมด: แก้ที่ไฟล์นี้ที่เดียว หน้าเว็บจะเปลี่ยนตาม
 // รูปสินค้าด้านล่างเป็นรูปตัวอย่างจาก Google Stitch (ลิงก์อาจหมดอายุ)
-const imgRare =
-  "https://lh3.googleusercontent.com/aida/ALJJyrAFGIJEbz4QeEOv_jD-f9n7-Z_v5DJPZDp2C3W5ZyL8ZSOzT5eVuHGPqtfqc21mjsBVU0yUEaJ5WmR0uIme5-xA1wfukdxpRO0OM4dIB9-mWj77VffstZ_F57GFuLtcnMqE17YHV1pjCh-FEiVQ67NlotAUSj_HqfSA5-hSCloG4OikoP4HMMqfUART8hq0D5OSoQEQh5ZGOmFu6-bRMwCxVP41KKCjNNg5trakwkN8Z8pKkgY_FYmL";
-const imgCard2 =
-  "https://lh3.googleusercontent.com/aida/ALJJyrDtnIm6uqXDdNT9WrXgzXkk-jeGxvQh4l2Xijt1hrU6-A4DV5Y9eb-vdxmAgC5ApqZCi9wTaqrx-APzDJFV8eytZ277QCKFmbzPvH7gUfoKykn86AAxIiz_ooJjDEE8jImmyYgJ-hOtohdPFla8EZxjbl1OUgBnF725Ct35YYyLeLfKMbZ0hc2_NgC5XTew6729UuXPsaAZnB0F5vW1F020gSdbh7d-VhP8VCrNoHKirpk8Vh-5TypEGw";
-const imgCard1 =
-  "https://lh3.googleusercontent.com/aida/ALJJyrBqsKW72RzGkkActHkHy29SCAHSeEnJff1qQXZWW7gh3euNLBgMYrrjQ-0GiQ5-xcErHq0DP-o12rTUyV6m4xkB_7lS_e7VHu8CK9bEYdHQGwxdugl2D_MWhMkELKKgrjZSDjw3zdrLNZYSMXGRsiSffx4cDeBoSE2nQwAGH9gVLGHcn1smz4kZqzEClKB6pRqVSkmJU6I6KUFn2Zw9a49bbWbv1MSXfaZjWnCY838beB4jLei20-l3HA";
 
 export const shopInfo = {
   name: "[Shop name]",
