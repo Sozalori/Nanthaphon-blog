@@ -5,7 +5,6 @@ import imgRare from "../assets/26RBS03-X03.jpg";
 import imgCard2 from "../assets/DZ-BT17-010-RRR_29.jpg";
 
 // ข้อมูลร้านและสินค้าทั้งหมด: แก้ที่ไฟล์นี้ที่เดียว หน้าเว็บจะเปลี่ยนตาม
-// รูปสินค้าด้านล่างเป็นรูปตัวอย่างจาก Google Stitch (ลิงก์อาจหมดอายุ)
 
 export const shopInfo = {
   name: "[Shop name]",
@@ -19,6 +18,12 @@ export const navLinks = ["Singles", "Games", "About"];
 export const categories = ["All singles", "Rare", "Holo", "Under ฿100"];
 
 export const heroImages = [imgCard1, imgRare, imgCard2];
+
+// ชุดการ์ดใน Hero แต่ละเกมมี 3 ใบ (เลื่อนดูเกมถัดไปได้)
+export const heroSlides = [
+  { id: 1, game: "Battle Spirits", images: [imgCard1, imgRare, imgCard2] },
+  { id: 2, game: "Cardfight!! Vanguard", images: [imgCard2, imgCard1, imgRare] },
+];
 
 // เกมที่ร้านขาย: href คือที่อยู่ปลายทาง (ตอนนี้ยังไม่มีหน้า กดแล้วแค่ URL เปลี่ยน)
 export const games = [
