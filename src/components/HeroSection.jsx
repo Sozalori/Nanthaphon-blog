@@ -1,41 +1,42 @@
+// props: title, text, buttonText, images (array ของรูป 3 รูป)
+export function HeroSection({ title, text, buttonText, images }) {
+  // ท่าทางของการ์ดแต่ละใบ: ซ้ายเอียงซ้าย / กลางตรงและอยู่บนสุด / ขวาเอียงขวา
+  const fan = [
+    "-rotate-12 translate-y-3",
+    "z-10 -translate-y-2 md:scale-110",
+    "rotate-12 translate-y-3",
+  ];
 
-export function HeroSection() {
-    return (
-      <section className="flex flex-col gap-10 px-6 py-10 md:flex-row md:items-center md:gap-12 md:px-32 md:py-16">
-        <div className="md:flex-1 md:text-right">
-          <h1 className="text-4xl font-semibold leading-tight text-gray-900 md:text-6xl">
-            ทำยังไงให้สนุก
-            <br />
-            หยิบความสนุกมาจากโลก
-          </h1>
-          <p className="mt-6 text-gray-500">
-            Discover a World of Knowledge at Your Fingertips. Your Daily Dose of
-            Inspiration and Information.
-          </p>
+  return (
+    <section className="mx-auto max-w-340 px-4 py-10 md:px-8 md:py-16">
+      <div className="grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
+        <div className="max-w-xl">
+          <h1 className="font-display text-display-lg-mobile text-shop-text md:text-display-lg">{title}</h1>
+          <p className="mt-5 max-w-prose text-body-lg text-shop-text-variant">{text}</p>
+          <a
+            href="#fresh-listings"
+            className="mt-8 inline-flex min-h-11 items-center justify-center rounded-xl bg-shop-primary px-6 text-label-lg font-label text-shop-on-primary shadow-sm transition-colors hover:bg-shop-primary-hover"
+          >
+            {buttonText}
+          </a>
         </div>
-  
-        <img
-          src="xgfy0xnvyemkklcqodkg.jpg"
-          alt="Author portrait"
-          className="object-cover w-full h-96 rounded-2xl md:h-125 md:w-80"
-        />
-  
-        <div className="md:flex-1">
-          <p className="text-sm text-gray-500">-Author</p>
-          <h2 className="mt-1 text-2xl font-semibold text-gray-900">
-            นันทพล ตังวรกุล
-          </h2>
-          <p className="mt-4 text-gray-500">
-            I am a pet enthusiast and freelance writer who specializes in animal
-            behavior and care. With a deep love for cats, I enjoy sharing insights
-            on feline companionship and wellness.
-          </p>
-          <p className="mt-4 text-gray-500">
-            When I'm not writing, I spend time volunteering at my local animal
-            shelter, helping cats find loving homes.
-          </p>
+
+        <div className="relative py-8 md:py-12">
+          <div aria-hidden="true" className="absolute inset-x-4 inset-y-6 rounded-full bg-shop-primary-container blur-3xl" />
+          <div className="relative flex items-center justify-center">
+            {images.map((image, index) => (
+              <div
+                key={index}
+                className={`aspect-63/88 w-28 shrink-0 origin-bottom overflow-hidden rounded-[10px] border bg-shop-card shadow-lg sm:w-36 md:w-44 lg:w-52 ${fan[index]} ${
+                  index === 0 ? "" : "-ml-10 md:-ml-14"
+                } ${index === 1 ? "border-2 border-shop-gold" : "border-shop-outline"}`}
+              >
+                <img src={image} alt="[Card name] preview" className="h-full w-full object-cover" />
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
-    );
-  }
-  
+      </div>
+    </section>
+  );
+}
