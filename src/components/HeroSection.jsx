@@ -1,9 +1,9 @@
-// props: title, text, buttonText, images (array ของรูป 3 รูป)
-export function HeroSection({ title, text, buttonText, images }) {
+// props: title, text, buttonText, slides (array ของ { id, game, images })
+export function HeroSection({ title, text, buttonText, slides }) {
   // ท่าทางของการ์ดแต่ละใบ: ซ้ายเอียงซ้าย / กลางตรงและอยู่บนสุด / ขวาเอียงขวา
   const fan = [
     "-rotate-12 translate-y-3",
-    "z-10 -translate-y-2 md:scale-110",
+    "z-10 -translate-y-2",
     "rotate-12 translate-y-3",
   ];
 
@@ -21,20 +21,33 @@ export function HeroSection({ title, text, buttonText, images }) {
           </a>
         </div>
 
-        <div className="relative py-8 md:py-12">
-          <div aria-hidden="true" className="absolute inset-x-4 inset-y-6 rounded-full bg-shop-primary-container blur-3xl" />
-          <div className="relative flex items-center justify-center">
-            {images.map((image, index) => (
-              <div
-                key={index}
-                className={`aspect-63/88 w-28 shrink-0 origin-bottom overflow-hidden rounded-[10px] border bg-shop-card shadow-lg sm:w-36 md:w-44 lg:w-52 ${fan[index]} ${
-                  index === 0 ? "" : "-ml-10 md:-ml-14"
-                } ${index === 1 ? "border-2 border-shop-gold" : "border-shop-outline"}`}
-              >
-                <img src={image} alt="[Card name] preview" className="h-full w-full object-cover" />
+        {/* ทุกเกมวางซ้อนในช่องเดียวกัน แล้วสลับกันเฟดเข้า-ออก เอาเมาส์ชี้เพื่อหยุดสลับ */}
+        <div className="group grid">
+          {slides.map((slide, slideIndex) => (
+            <div
+              key={slide.id}
+              className={`relative col-start-1 row-start-1 px-2 pt-16 pb-8 group-hover:[animation-play-state:paused] md:pt-20 ${
+                slideIndex === 0
+                  ? "animate-[hero-fade_12s_ease-in-out_infinite] motion-reduce:animate-none"
+                  : "animate-[hero-fade_12s_ease-in-out_-6s_infinite] motion-reduce:hidden"
+              }`}
+            >
+              <div aria-hidden="true" className="absolute inset-x-6 inset-y-10 rounded-full bg-shop-primary-container blur-3xl" />
+              <div className="relative flex items-center justify-center">
+                {slide.images.map((image, index) => (
+                  <div
+                    key={index}
+                    className={`transform-gpu aspect-63/88 w-32 shrink-0 origin-bottom overflow-hidden rounded-lg border bg-shop-card shadow-lg transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:z-20 hover:-translate-y-6 hover:rotate-0 hover:scale-110 hover:shadow-2xl motion-reduce:transition-none sm:w-40 md:w-36 lg:w-44 xl:w-56 2xl:w-60 ${fan[index]} ${
+                      index === 0 ? "" : "-ml-10 2xl:-ml-16"
+                    } ${index === 1 ? "border-2 border-shop-gold" : "border-shop-outline"}`}
+                  >
+                    <img src={image} alt={`${slide.game} card preview`} className="h-full w-full object-cover" />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+              <p className="relative mt-8 text-center font-display text-title-lg text-shop-text">{slide.game}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

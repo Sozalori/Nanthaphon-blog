@@ -5,7 +5,7 @@ import { ProductPage } from "./pages/ProductPage";
 import { CartPage } from "./pages/CartPage";
 import { shopInfo, navLinks, cartSummary } from "./data/shop";
 
-// เปลี่ยนคำนี้เป็น "home", "product" หรือ "cart" แล้วเซฟ จะเห็นหน้าเปลี่ยนทันที
+
 const page = "home";
 
 function App() {
