@@ -1,6 +1,6 @@
-// props: title, text, buttonText, slides (array ของ { id, game, images })
+
 export function HeroSection({ title, text, buttonText, slides }) {
-  // ท่าทางของการ์ดแต่ละใบ: ซ้ายเอียงซ้าย / กลางตรงและอยู่บนสุด / ขวาเอียงขวา
+
   const fan = [
     "-rotate-12 translate-y-3",
     "z-10 -translate-y-2",
@@ -21,7 +21,7 @@ export function HeroSection({ title, text, buttonText, slides }) {
           </a>
         </div>
 
-        {/* ทุกเกมวางซ้อนในช่องเดียวกัน แล้วสลับกันเฟดเข้า-ออก เอาเมาส์ชี้เพื่อหยุดสลับ */}
+
         <div className="group grid">
           {slides.map((slide, slideIndex) => (
             <div

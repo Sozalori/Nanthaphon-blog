@@ -1,7 +1,7 @@
 import { CartItem } from "./CartItem";
 import { OrderSummary } from "./OrderSummary";
 
-// props: items (array ของ { product, quantity }), itemCount, subtotal
+
 export function CartList({ items, itemCount, subtotal }) {
   return (
     <div className="mx-auto max-w-280 px-4 py-8 md:px-8 md:py-12">

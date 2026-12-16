@@ -1,6 +1,6 @@
 import { Icon } from "./Icon";
 
-// props: name (ชื่อเกม), image (รูป), href (ลิงก์ไปหน้าของเกมนั้น)
+
 export function GameCard({ name, image, href }) {
   return (
     <a

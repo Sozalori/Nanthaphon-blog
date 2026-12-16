@@ -9,9 +9,9 @@ export function HomePage() {
   return (
     <>
       <HeroSection title={shopInfo.heroTitle} text={shopInfo.heroText} buttonText="Browse singles" slides={heroSlides} />
-      <GameSection title="Shop by game" subtitle="[Pick a game to see its singles.]" games={games} />
+      <GameSection title="Card game" subtitle="[Pick a game to see its singles.]" games={games} />
       <CategoryChips categories={categories} />
-      <ProductGrid title="Fresh listings" subtitle="[Recent additions to the binder.]" products={products} />
+      <ProductGrid title="Recent Single" subtitle="[Recent additions to the binder.]" products={products} />
       <WhySection features={features} />
     </>
   );

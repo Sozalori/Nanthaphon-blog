@@ -1,6 +1,6 @@
 import { Icon } from "./Icon";
 
-// props: shopName, links (array ของข้อความ), cartCount
+
 export function NavBar({ shopName, links, cartCount }) {
   return (
     <header className="sticky top-0 z-30 border-b border-shop-outline bg-shop-card">

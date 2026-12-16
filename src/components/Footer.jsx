@@ -1,4 +1,4 @@
-// props: shopName, links (array ของข้อความ)
+
 export function Footer({ shopName, links }) {
   return (
     <footer className="mt-auto border-t border-shop-outline bg-shop-card py-8">

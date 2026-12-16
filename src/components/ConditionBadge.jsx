@@ -1,5 +1,3 @@
-// รับ prop: condition ("NM" | "LP" | "MP")
-// ตอนนี้ร้านขายแต่สภาพใหม่ (NM) แต่เก็บ LP กับ MP ไว้เผื่อวันหลัง
 const styles = {
   NM: "bg-shop-success-container text-shop-on-success-container",
   LP: "bg-shop-warning-container text-shop-on-warning-container",
