@@ -15,7 +15,7 @@ export function CartList({ items, itemCount, subtotal }) {
       <div className="grid items-start gap-8 md:grid-cols-[1fr_360px]">
         <div className="flex flex-col gap-4">
           {items.map((item) => (
-            <CartItem key={item.product.id} product={item.product} quantity={item.quantity} />
+            <CartItem key={item.product.code} product={item.product} quantity={item.quantity} />
           ))}
         </div>
         <OrderSummary itemCount={itemCount} subtotal={subtotal} />
