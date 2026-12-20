@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
 
 export function ProductCard({ product, variant = "single", onAddToCart }) {
@@ -6,6 +7,7 @@ export function ProductCard({ product, variant = "single", onAddToCart }) {
   const [added, setAdded] = useState(false);
   const soldOut = product.stock === 0;
   const isBox = variant === "box";
+  const detailPath = `/${isBox ? "boxes" : "singles"}/${product.id}`;
   const title = isBox ? `${product.name} ${product.set}` : product.name;
   const stockText = soldOut ? "Out of Stock" : `${product.stock} in stock`;
   const badgeStyle = product.badge === "Hot" ? "bg-shop-hot text-white" : "bg-shop-primary text-shop-on-primary";
@@ -35,7 +37,7 @@ export function ProductCard({ product, variant = "single", onAddToCart }) {
         soldOut ? "opacity-60 grayscale" : ""
       }`}
     >
-      <a href="#product">
+      <Link to={detailPath}>
         <div className={`relative mb-2.5 w-full overflow-hidden rounded-lg bg-shop-card-low ${isBox ? "aspect-4/3" : "aspect-63/88"}`}>
           <img
             src={product.image}
@@ -53,10 +55,10 @@ export function ProductCard({ product, variant = "single", onAddToCart }) {
             </span>
           )}
         </div>
-      </a>
-      <a href="#product">
+      </Link>
+      <Link to={detailPath}>
         <h3 className="truncate text-label-lg font-label text-shop-text">{title}</h3>
-      </a>
+      </Link>
       {!isBox && (
         <div className="mt-0.5 flex items-center justify-between gap-2">
           <span className="font-mono text-mono-sm text-shop-text-variant">{product.code}</span>

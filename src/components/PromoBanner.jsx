@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
 
 export function PromoBanner({ tag, title, text, buttonText, price, image }) {
@@ -8,13 +9,13 @@ export function PromoBanner({ tag, title, text, buttonText, price, image }) {
           <span className="rounded-full bg-shop-primary px-3 py-1 text-label-md font-label">{tag}</span>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg">{title}</h2>
           <p className="text-body-md text-shop-footer-muted">{text}</p>
-          <a
-            href="#fresh-listings"
+          <Link
+            to="/singles"
             className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-label-lg font-label text-shop-text hover:bg-shop-primary-container"
           >
             {buttonText}
             <Icon name="arrow_forward" className="text-body-lg" />
-          </a>
+          </Link>
         </div>
         <div className="flex justify-center md:col-span-4">
           <img src={image} alt="" className="aspect-63/88 h-40 rotate-3 rounded-lg object-cover shadow-lg md:h-48" />

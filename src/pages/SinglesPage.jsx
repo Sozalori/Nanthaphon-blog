@@ -1,40 +1,58 @@
 import { useEffect, useState } from "react";
-import { CategoryChips } from "./CategoryChips";
-import { ProductGrid } from "./ProductGrid";
-import { ProductStatus } from "./ProductStatus";
-import { SkeletonList } from "./ProductSkeleton";
+import { Link, useSearchParams } from "react-router-dom";
+import { CategoryChips } from "../components/CategoryChips";
+import { ProductGrid } from "../components/ProductGrid";
+import { ProductStatus } from "../components/ProductStatus";
+import { SkeletonList } from "../components/ProductSkeleton";
 import { useProducts } from "../hooks/useProducts";
 
-export function RecentSingles({ categories, search, onAddToCart }) {
-  const [category, setCategory] = useState(categories[0]);
-  const [sort, setSort] = useState("");
+export function SinglesPage({ categories, onAddToCart }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const category = searchParams.get("category") || categories[0];
+  const sort = searchParams.get("sort") || "";
+  const search = searchParams.get("search") || "";
   const [page, setPage] = useState(1);
   const { items, status, hasMore, retry } = useProducts("singles", { category, search, sort, page, limit: 6 });
 
   useEffect(() => {
     setPage(1);
-  }, [search]);
+  }, [category, sort, search]);
+
+  function updateParam(name, value) {
+    const next = new URLSearchParams(searchParams);
+    if (value) {
+      next.set(name, value);
+    } else {
+      next.delete(name);
+    }
+    setSearchParams(next);
+  }
 
   function changeCategory(next) {
-    setCategory(next);
-    setPage(1);
+    updateParam("category", next === categories[0] ? "" : next);
   }
 
   function changeSort(event) {
-    setSort(event.target.value);
-    setPage(1);
+    updateParam("sort", event.target.value);
   }
 
-  const title = search ? `Results for "${search}"` : "Recent Singles";
+  const title = search ? `Results for "${search}"` : "Singles";
 
   return (
-    <section id="fresh-listings" className="mx-auto max-w-340 px-4 py-8 md:px-8 md:py-10">
+    <section className="mx-auto max-w-340 px-4 py-8 md:px-8 md:py-10">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="h-9 w-1 rounded-full bg-shop-primary" />
           <div>
-            <h2 className="font-headline text-headline-lg-mobile text-shop-text md:text-headline-lg">{title}</h2>
-            <p className="text-body-md text-shop-text-variant">[Recent additions to the binder.]</p>
+            <h1 className="font-headline text-headline-lg-mobile text-shop-text md:text-headline-lg">{title}</h1>
+            <p className="text-body-md text-shop-text-variant">
+              [Every single in brand-new condition.]
+              {search && (
+                <Link to="/singles" className="ml-2 font-label text-shop-primary hover:underline">
+                  Clear search
+                </Link>
+              )}
+            </p>
           </div>
         </div>
         <label className="flex items-center gap-2 text-label-md font-label text-shop-text-variant">
