@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { NavBar } from "./components/NavBar";
-import { Footer } from "./components/Footer";
+import { Routes, Route } from "react-router-dom";
+import { Layout } from "./components/Layout";
 import { HomePage } from "./pages/HomePage";
+import { SinglesPage } from "./pages/SinglesPage";
+import { BoxesPage } from "./pages/BoxesPage";
 import { ProductPage } from "./pages/ProductPage";
 import { CartPage } from "./pages/CartPage";
-import { shopInfo, navLinks, footerColumns, socials } from "./data/shop";
-
-const page = "home";
-const productId = 1;
+import { AboutPage } from "./pages/AboutPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { categories } from "./data/shop";
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
-  const [search, setSearch] = useState("");
 
   function addToCart(product, quantity) {
     const existing = cartItems.find((item) => item.product.code === product.code);
@@ -28,18 +28,25 @@ function App() {
     }
   }
 
+  function removeFromCart(code) {
+    setCartItems(cartItems.filter((item) => item.product.code !== code));
+  }
+
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="flex min-h-screen flex-col bg-shop-surface font-body text-shop-text">
-      <NavBar shopName={shopInfo.name} links={navLinks} cartCount={cartCount} search={search} onSearchChange={setSearch} />
-      <main className="flex-1">
-        {page === "home" && <HomePage search={search} onAddToCart={addToCart} />}
-        {page === "product" && <ProductPage type="singles" productId={productId} />}
-        {page === "cart" && <CartPage items={cartItems} />}
-      </main>
-      <Footer shopName={shopInfo.name} tagline={shopInfo.tagline} columns={footerColumns} socials={socials} />
-    </div>
+    <Routes>
+      <Route element={<Layout cartCount={cartCount} />}>
+        <Route path="/" element={<HomePage onAddToCart={addToCart} />} />
+        <Route path="/singles" element={<SinglesPage categories={categories} onAddToCart={addToCart} />} />
+        <Route path="/boxes" element={<BoxesPage onAddToCart={addToCart} />} />
+        <Route path="/singles/:productId" element={<ProductPage type="singles" />} />
+        <Route path="/boxes/:productId" element={<ProductPage type="boosters" />} />
+        <Route path="/cart" element={<CartPage items={cartItems} onRemove={removeFromCart} />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 

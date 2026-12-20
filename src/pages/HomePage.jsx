@@ -1,12 +1,11 @@
 import { HeroSection } from "../components/HeroSection";
 import { ProductCarousel } from "../components/ProductCarousel";
 import { PromoBanner } from "../components/PromoBanner";
-import { RecentSingles } from "../components/RecentSingles";
 import { WhySection } from "../components/WhySection";
 import { useProducts } from "../hooks/useProducts";
-import { shopInfo, categories, heroSlides, features, promo } from "../data/shop";
+import { shopInfo, heroSlides, features, promo } from "../data/shop";
 
-export function HomePage({ search, onAddToCart }) {
+export function HomePage({ onAddToCart }) {
   const bestSellers = useProducts("singles", { limit: 6 });
   const boosters = useProducts("boosters", { limit: 6 });
 
@@ -16,7 +15,6 @@ export function HomePage({ search, onAddToCart }) {
         <HeroSection title={shopInfo.heroTitle} text={shopInfo.heroText} buttonText="Browse singles" slides={heroSlides} />
       </div>
       <ProductCarousel
-        id="best-sellers"
         title="Best Sellers — Singles"
         subtitle="Our most popular cards this week!"
         variant="single"
@@ -24,10 +22,9 @@ export function HomePage({ search, onAddToCart }) {
         status={bestSellers.status}
         onRetry={bestSellers.retry}
         onAddToCart={onAddToCart}
-        viewAllHref="#fresh-listings"
+        viewAllTo="/singles"
       />
       <ProductCarousel
-        id="boxes"
         title="Booster Boxes"
         subtitle="Get your favorite booster boxes today!"
         variant="box"
@@ -35,7 +32,7 @@ export function HomePage({ search, onAddToCart }) {
         status={boosters.status}
         onRetry={boosters.retry}
         onAddToCart={onAddToCart}
-        viewAllHref="#boxes"
+        viewAllTo="/boxes"
       />
       <PromoBanner
         tag={promo.tag}
@@ -45,7 +42,6 @@ export function HomePage({ search, onAddToCart }) {
         price={promo.price}
         image={promo.image}
       />
-      <RecentSingles categories={categories} search={search} onAddToCart={onAddToCart} />
       <WhySection features={features} />
     </>
   );

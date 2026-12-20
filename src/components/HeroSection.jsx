@@ -1,6 +1,6 @@
+import { Link } from "react-router-dom";
 
 export function HeroSection({ title, text, buttonText, slides }) {
-
   const fan = [
     "-rotate-12 translate-y-3",
     "z-10 -translate-y-2",
@@ -13,14 +13,13 @@ export function HeroSection({ title, text, buttonText, slides }) {
         <div className="max-w-xl">
           <h1 className="font-display text-display-lg-mobile text-shop-text md:text-display-lg">{title}</h1>
           <p className="mt-5 max-w-prose text-body-lg text-shop-text-variant">{text}</p>
-          <a
-            href="#fresh-listings"
+          <Link
+            to="/singles"
             className="mt-8 inline-flex min-h-11 items-center justify-center rounded-xl bg-shop-primary px-6 text-label-lg font-label text-shop-on-primary shadow-sm transition-colors hover:bg-shop-primary-hover"
           >
             {buttonText}
-          </a>
+          </Link>
         </div>
-
 
         <div className="group grid">
           {slides.map((slide, slideIndex) => (

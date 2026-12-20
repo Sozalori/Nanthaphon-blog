@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { ProductCard } from "./ProductCard";
 import { ProductStatus } from "./ProductStatus";
 import { Icon } from "./Icon";
@@ -6,7 +7,7 @@ import { Icon } from "./Icon";
 const arrowStyle =
   "inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-shop-outline bg-shop-card text-shop-text shadow-sm hover:bg-shop-primary-container hover:text-shop-primary";
 
-export function ProductCarousel({ id, title, subtitle, variant, products, status, onRetry, onAddToCart, viewAllHref }) {
+export function ProductCarousel({ title, subtitle, variant, products, status, onRetry, onAddToCart, viewAllTo }) {
   const trackRef = useRef(null);
 
   function slide(direction) {
@@ -14,7 +15,7 @@ export function ProductCarousel({ id, title, subtitle, variant, products, status
   }
 
   return (
-    <section id={id} className="mx-auto max-w-340 px-4 py-8 md:px-8 md:py-10">
+    <section className="mx-auto max-w-340 px-4 py-8 md:px-8 md:py-10">
       <div className="mb-5 flex items-end justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="h-9 w-1 rounded-full bg-shop-primary" />
@@ -23,10 +24,13 @@ export function ProductCarousel({ id, title, subtitle, variant, products, status
             <p className="text-body-md text-shop-text-variant">{subtitle}</p>
           </div>
         </div>
-        <a href={viewAllHref} className="inline-flex shrink-0 items-center gap-1 text-label-lg font-label text-shop-primary hover:underline">
+        <Link
+          to={viewAllTo}
+          className="inline-flex shrink-0 items-center gap-1 text-label-lg font-label text-shop-primary hover:underline"
+        >
           View all
           <Icon name="arrow_forward" className="text-body-lg" />
-        </a>
+        </Link>
       </div>
       <div className="flex items-center gap-2 md:gap-3">
         <button type="button" aria-label="Scroll left" onClick={() => slide(-1)} className={arrowStyle}>
