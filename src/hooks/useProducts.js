@@ -12,9 +12,6 @@ export function useProducts(type, { category, search, sort, page = 1, limit = 6 
 
     async function load() {
       setStatus("loading");
-      if (page === 1) {
-        setItems([]);
-      }
       try {
         const result = await fetchProducts(type, { category, search, sort, page, limit });
         if (ignore) {

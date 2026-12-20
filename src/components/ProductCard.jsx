@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { ConditionBadge } from "./ConditionBadge";
-import { RarityBadge } from "./RarityBadge";
 import { Icon } from "./Icon";
 
 export function ProductCard({ product, variant = "single", onAddToCart }) {
@@ -8,6 +6,9 @@ export function ProductCard({ product, variant = "single", onAddToCart }) {
   const [added, setAdded] = useState(false);
   const soldOut = product.stock === 0;
   const isBox = variant === "box";
+  const title = isBox ? `${product.name} ${product.set}` : product.name;
+  const stockText = soldOut ? "Out of Stock" : `${product.stock} in stock`;
+  const badgeStyle = product.badge === "Hot" ? "bg-shop-hot text-white" : "bg-shop-primary text-shop-on-primary";
 
   function handleAdd() {
     onAddToCart(product, quantity);
@@ -16,12 +17,12 @@ export function ProductCard({ product, variant = "single", onAddToCart }) {
   }
 
   let label = "Add to Cart";
-  let icon = "shopping_bag";
+  let icon = "shopping_cart";
   let buttonStyle = "bg-shop-primary text-shop-on-primary hover:bg-shop-primary-hover";
   if (soldOut) {
     label = "Out of Stock";
     icon = "block";
-    buttonStyle = "cursor-not-allowed bg-shop-card-low text-shop-muted";
+    buttonStyle = "cursor-not-allowed bg-shop-card-high text-shop-muted";
   } else if (added) {
     label = "Added";
     icon = "check";
@@ -30,68 +31,71 @@ export function ProductCard({ product, variant = "single", onAddToCart }) {
 
   return (
     <article
-      className={`flex h-full flex-col rounded-xl border border-shop-outline bg-shop-card p-3 shadow-sm transition-shadow hover:shadow-md md:p-4 ${
+      className={`flex h-full flex-col rounded-xl border border-shop-outline bg-shop-card p-3 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 ${
         soldOut ? "opacity-60 grayscale" : ""
       }`}
     >
       <a href="#product">
-        <div className={`relative mb-3 w-full overflow-hidden rounded-lg bg-shop-card-low p-2 ${isBox ? "aspect-4/3" : "aspect-63/88"}`}>
+        <div className={`relative mb-2.5 w-full overflow-hidden rounded-lg bg-shop-card-low ${isBox ? "aspect-4/3" : "aspect-63/88"}`}>
           <img
             src={product.image}
             alt={product.name}
-            className={`h-full w-full rounded-lg ${isBox ? "object-contain" : "object-cover shadow-sm"}`}
+            className={`h-full w-full ${isBox ? "object-contain p-2" : "object-cover"}`}
           />
+          {product.badge && !soldOut && (
+            <span className={`absolute top-2 left-2 rounded-full px-2.5 py-0.5 text-label-md font-label ${badgeStyle}`}>
+              {product.badge}
+            </span>
+          )}
           {soldOut && (
-            <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 bg-shop-text py-2 text-center text-label-lg font-label text-shop-card">
+            <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 bg-shop-text py-2 text-center text-label-lg font-label text-white">
               Out of Stock
             </span>
           )}
         </div>
       </a>
-      {product.condition && (
-        <div className="mb-2 flex flex-wrap items-center gap-1.5">
-          <ConditionBadge condition={product.condition} />
-          <RarityBadge rarity={product.rarity} rare={product.rare} />
-          <span className="font-mono text-mono-sm text-shop-muted">[{product.language}]</span>
+      <a href="#product">
+        <h3 className="truncate text-label-lg font-label text-shop-text">{title}</h3>
+      </a>
+      {!isBox && (
+        <div className="mt-0.5 flex items-center justify-between gap-2">
+          <span className="font-mono text-mono-sm text-shop-text-variant">{product.code}</span>
+          <span className="text-label-md font-label text-shop-muted">{stockText}</span>
         </div>
       )}
-      <a href="#product">
-        <h3 className="text-title-md font-semibold text-shop-text">{product.name}</h3>
-      </a>
-      <p className="text-body-md text-shop-muted">{product.set}</p>
-      <div className="mt-3 flex items-baseline justify-between">
-        <span className="font-display text-title-lg text-shop-text tabular-nums">฿{product.price}</span>
-        <span className="font-mono text-mono-sm text-shop-muted">{soldOut ? "Out of Stock" : `${product.stock} in stock`}</span>
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <span className="text-title-md font-semibold text-shop-text tabular-nums">฿{product.price}</span>
+        {isBox && <span className="text-label-md font-label text-shop-muted">{stockText}</span>}
       </div>
-      <div className="mt-auto flex items-center gap-2 pt-4">
-        <div className="inline-flex items-center rounded-lg border border-shop-outline">
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
+        <div className="inline-flex items-center rounded-lg border border-shop-outline bg-shop-card-low">
           <button
             type="button"
             aria-label="Decrease quantity"
             disabled={soldOut || quantity <= 1}
             onClick={() => setQuantity(quantity - 1)}
-            className="inline-flex size-8 items-center justify-center text-shop-text-variant hover:text-shop-text disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex size-8 items-center justify-center text-shop-text-variant hover:text-shop-primary disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <Icon name="remove" className="text-body-md" />
+            <Icon name="remove" className="text-body-lg" />
           </button>
-          <span className="w-6 text-center text-label-lg font-label tabular-nums text-shop-text">{quantity}</span>
+          <span className="w-6 text-center font-mono text-mono-sm text-shop-text tabular-nums">{quantity}</span>
           <button
             type="button"
             aria-label="Increase quantity"
             disabled={soldOut || quantity >= product.stock}
             onClick={() => setQuantity(quantity + 1)}
-            className="inline-flex size-8 items-center justify-center text-shop-text-variant hover:text-shop-text disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex size-8 items-center justify-center text-shop-text-variant hover:text-shop-primary disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <Icon name="add" className="text-body-md" />
+            <Icon name="add" className="text-body-lg" />
           </button>
         </div>
         <button
           type="button"
           disabled={soldOut}
           onClick={handleAdd}
-          className={`inline-flex min-h-8 flex-1 items-center justify-center gap-1 rounded-lg px-3 text-label-md font-label transition-colors ${buttonStyle}`}
+          className={`inline-flex min-h-8 min-w-28 flex-1 items-center justify-center gap-1 rounded-lg px-3 text-label-md font-label transition-colors ${buttonStyle}`}
         >
-          <Icon name={icon} className="text-body-md" />
+          <Icon name={icon} className="text-body-lg" />
           <span>{label}</span>
         </button>
       </div>

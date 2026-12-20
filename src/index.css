@@ -162,3 +162,43 @@
     visibility: visible;
   }
 }
+
+@theme {
+  --color-shop-surface: #f8f8fd;
+  --color-shop-card: #ffffff;
+  --color-shop-card-low: #f3f2fc;
+  --color-shop-card-high: #e4e1f4;
+  --color-shop-primary: #4241bc;
+  --color-shop-on-primary: #ffffff;
+  --color-shop-primary-hover: #5b5bd6;
+  --color-shop-primary-container: #eef0ff;
+  --color-shop-on-primary-container: #2d2c8c;
+  --color-shop-secondary-container: #e2dfff;
+  --color-shop-text: #1b1b22;
+  --color-shop-text-variant: #464553;
+  --color-shop-muted: #6b6a7b;
+  --color-shop-outline: #dcd9ea;
+  --color-shop-success-container: #dcfce7;
+  --color-shop-on-success-container: #14532d;
+  --color-shop-promo: #261b4d;
+  --color-shop-footer: #16192c;
+  --color-shop-on-footer: #f2effa;
+  --color-shop-footer-muted: #a7a6db;
+  --color-shop-hot: #dc2626;
+  --color-shop-gold: #facc15;
+  --font-display: "Be Vietnam Pro", sans-serif;
+  --font-headline: "Be Vietnam Pro", sans-serif;
+  --font-title: "Be Vietnam Pro", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

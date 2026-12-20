@@ -4,7 +4,7 @@ import { Footer } from "./components/Footer";
 import { HomePage } from "./pages/HomePage";
 import { ProductPage } from "./pages/ProductPage";
 import { CartPage } from "./pages/CartPage";
-import { shopInfo, navLinks, footerColumns } from "./data/shop";
+import { shopInfo, navLinks, footerColumns, socials } from "./data/shop";
 
 const page = "home";
 const productId = 1;
@@ -38,7 +38,7 @@ function App() {
         {page === "product" && <ProductPage type="singles" productId={productId} />}
         {page === "cart" && <CartPage items={cartItems} />}
       </main>
-      <Footer shopName={shopInfo.name} tagline={shopInfo.tagline} columns={footerColumns} />
+      <Footer shopName={shopInfo.name} tagline={shopInfo.tagline} columns={footerColumns} socials={socials} />
     </div>
   );
 }
