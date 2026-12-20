@@ -1,4 +1,4 @@
-// รับ props: rarity (ข้อความ), rare (true = ป้ายสีทอง)
+
 export function RarityBadge({ rarity, rare }) {
     const style = rare
       ? "border border-shop-gold bg-shop-gold-container text-shop-on-gold-container"

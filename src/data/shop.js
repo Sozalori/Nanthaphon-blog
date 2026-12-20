@@ -26,31 +26,30 @@ export const games = [
   { id: 2, name: "Cardfight!! Vanguard", image: vanguard, href: "#game-vanguard" },
 ];
 
+export const promo = {
+  tag: "Special Collection",
+  title: "[Premium set name]",
+  text: "[Short promo description for this limited collector bundle.]",
+  buttonText: "Shop Premium Set",
+  price: "[฿ price]",
+  image: imgRare,
+};
+
 export const features = [
-  {
-    icon: "verified",
-    title: "Brand-new condition",
-    text: "[Every single is in new condition and checked under bright light before it is listed.]",
-  },
-  {
-    icon: "inventory_2",
-    title: "Collector-safe packing",
-    text: "[Singles ship in penny sleeves, rigid top-loaders, and cushioned mailers to prevent edge wear.]",
-  },
-  {
-    icon: "person",
-    title: "Direct from one seller",
-    text: "[No third-party marketplaces. Every order is picked, packed, and shipped from one private collection.]",
-  },
-  {
-    icon: "favorite",
-    title: "Trusted by collectors",
-    text: "[Join our community of collectors.]",
-  },
+  { icon: "verified_user", title: "Brand-new condition", text: "Every card is inspected for quality." },
+  { icon: "inventory_2", title: "Collectible-safe packing", text: "Packed with care for safe delivery." },
+  { icon: "bolt", title: "Fast from our seller", text: "Get your cards quickly." },
+  { icon: "favorite_border", title: "Trusted by collectors", text: "Join our community today." },
 ];
 
 export const footerColumns = [
   { title: "Quick Links", links: ["About Us", "Contact", "FAQ"] },
   { title: "Shop Info", links: ["Shipping", "Return Policy", "Terms of Service"] },
-  { title: "Follow Us", links: ["[Facebook]", "[Instagram]", "[LINE]"] },
+];
+
+export const socials = [
+  { name: "Discord", icon: "forum" },
+  { name: "YouTube", icon: "smart_display" },
+  { name: "Share", icon: "share" },
+  { name: "Email", icon: "mail" },
 ];
