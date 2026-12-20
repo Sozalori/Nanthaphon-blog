@@ -1,4 +1,4 @@
-// props: itemCount, subtotal
+
 export function OrderSummary({ itemCount, subtotal }) {
     return (
       <aside className="rounded-xl border border-shop-outline bg-shop-card p-6 shadow-sm">

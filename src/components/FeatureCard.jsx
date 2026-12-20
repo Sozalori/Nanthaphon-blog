@@ -1,6 +1,6 @@
 import { Icon } from "./Icon";
 
-// props: icon, title, text
+
 export function FeatureCard({ icon, title, text }) {
   return (
     <article className="rounded-xl border border-shop-outline bg-shop-card p-6 shadow-sm">

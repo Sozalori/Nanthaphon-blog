@@ -1,17 +1,36 @@
 import { HeroSection } from "../components/HeroSection";
-import { GameSection } from "../components/GameSection";
-import { CategoryChips } from "../components/CategoryChips";
-import { ProductGrid } from "../components/ProductGrid";
+import { ProductCarousel } from "../components/ProductCarousel";
+import { RecentSingles } from "../components/RecentSingles";
 import { WhySection } from "../components/WhySection";
-import { shopInfo, categories, heroSlides, games, products, features } from "../data/shop";
+import { useProducts } from "../hooks/useProducts";
+import { shopInfo, categories, heroSlides, features } from "../data/shop";
 
-export function HomePage() {
+export function HomePage({ search, onAddToCart }) {
+  const bestSellers = useProducts("singles", { limit: 6 });
+  const boosters = useProducts("boosters", { limit: 6 });
+
   return (
     <>
       <HeroSection title={shopInfo.heroTitle} text={shopInfo.heroText} buttonText="Browse singles" slides={heroSlides} />
-      <GameSection title="Shop by game" subtitle="[Pick a game to see its singles.]" games={games} />
-      <CategoryChips categories={categories} />
-      <ProductGrid title="Fresh listings" subtitle="[Recent additions to the binder.]" products={products} />
+      <ProductCarousel
+        title="Best Sellers — Singles"
+        subtitle="[Our most popular cards this week.]"
+        variant="single"
+        products={bestSellers.items}
+        status={bestSellers.status}
+        onRetry={bestSellers.retry}
+        onAddToCart={onAddToCart}
+      />
+      <ProductCarousel
+        title="Booster Boxes"
+        subtitle="[Get your favorite booster boxes today.]"
+        variant="box"
+        products={boosters.items}
+        status={boosters.status}
+        onRetry={boosters.retry}
+        onAddToCart={onAddToCart}
+      />
+      <RecentSingles categories={categories} search={search} onAddToCart={onAddToCart} />
       <WhySection features={features} />
     </>
   );

@@ -2,7 +2,6 @@ import { ConditionBadge } from "./ConditionBadge";
 import { RarityBadge } from "./RarityBadge";
 import { Icon } from "./Icon";
 
-// props: product, quantity
 export function CartItem({ product, quantity }) {
   return (
     <article className="flex flex-wrap items-center gap-4 rounded-xl border border-shop-outline bg-shop-card p-4 shadow-sm md:flex-nowrap md:gap-5 md:p-5">

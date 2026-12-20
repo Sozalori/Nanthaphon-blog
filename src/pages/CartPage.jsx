@@ -1,6 +1,8 @@
 import { CartList } from "../components/CartList";
-import { cartItems, cartSummary } from "../data/shop";
 
-export function CartPage() {
-  return <CartList items={cartItems} itemCount={cartSummary.itemCount} subtotal={cartSummary.subtotal} />;
+export function CartPage({ items }) {
+  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+
+  return <CartList items={items} itemCount={itemCount} subtotal={subtotal} />;
 }

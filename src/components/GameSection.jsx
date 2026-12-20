@@ -1,6 +1,6 @@
 import { GameCard } from "./GameCard";
 
-// props: title, subtitle, games (array ของ { id, name, image, href })
+
 export function GameSection({ title, subtitle, games }) {
   return (
     <section id="shop-by-game" className="mx-auto max-w-340 px-4 py-10 md:px-8 md:py-12">

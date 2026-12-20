@@ -1,7 +1,6 @@
 import { Icon } from "./Icon";
 
-// props: shopName, links (array ของข้อความ), cartCount
-export function NavBar({ shopName, links, cartCount }) {
+export function NavBar({ shopName, links, cartCount, search, onSearchChange }) {
   return (
     <header className="sticky top-0 z-30 border-b border-shop-outline bg-shop-card">
       <div className="mx-auto flex max-w-340 flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:gap-6 md:px-8">
@@ -22,12 +21,14 @@ export function NavBar({ shopName, links, cartCount }) {
           </a>
         </div>
 
-        <form role="search" className="md:ml-4 md:w-80">
+        <form role="search" onSubmit={(event) => event.preventDefault()} className="md:ml-4 md:w-80">
           <label className="relative flex w-full items-center">
             <span className="sr-only">Search cards or sets</span>
             <Icon name="search" className="pointer-events-none absolute left-3.5 text-body-lg text-shop-muted" />
             <input
               type="search"
+              value={search}
+              onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Search [Card name], [Set name]"
               className="min-h-11 w-full rounded-xl border border-shop-outline bg-shop-card-high pr-4 pl-10 text-body-md text-shop-text placeholder:text-shop-muted focus:border-shop-primary focus:ring-1 focus:ring-shop-primary focus:outline-none"
             />

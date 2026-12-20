@@ -2,8 +2,11 @@ import { ConditionBadge } from "./ConditionBadge";
 import { RarityBadge } from "./RarityBadge";
 import { Icon } from "./Icon";
 
-// prop: product (object จาก data/shop.js)
+
 export function ProductDetail({ product }) {
+  const soldOut = product.stock === 0;
+  const lowStock = product.stock > 0 && product.stock <= 3;
+
   const details = [
     { label: "Condition", value: product.condition },
     { label: "Rarity", value: product.rarity },
@@ -21,7 +24,11 @@ export function ProductDetail({ product }) {
       <div className="grid items-start gap-8 md:grid-cols-[1.05fr_0.95fr] md:gap-14">
         <div className="rounded-xl border border-shop-outline bg-shop-card p-6 shadow-sm md:p-10">
           <div className="mx-auto aspect-63/88 w-full max-w-95 overflow-hidden rounded-lg bg-shop-card-low p-4">
-            <img src={product.image} alt={product.name} className="h-full w-full rounded-lg object-cover shadow-md" />
+            <img
+              src={product.image}
+              alt={product.name}
+              className={`h-full w-full rounded-lg object-cover shadow-md ${soldOut ? "opacity-50 grayscale" : ""}`}
+            />
           </div>
         </div>
 
@@ -38,8 +45,14 @@ export function ProductDetail({ product }) {
 
           <div className="mt-6 flex items-baseline gap-4">
             <p className="font-display text-headline-lg-mobile text-shop-text tabular-nums md:text-display-lg">฿{product.price}</p>
-            <span className="font-mono text-mono-sm text-shop-muted">{product.stock} in stock</span>
+            <span className="font-mono text-mono-sm text-shop-muted">{soldOut ? "Sold out" : `${product.stock} in stock`}</span>
           </div>
+
+          {lowStock && (
+            <p className="mt-3 inline-flex rounded-full bg-shop-warning-container px-3 py-1 text-label-lg font-label text-shop-on-warning-container">
+              Only {product.stock} left
+            </p>
+          )}
 
           <dl className="mt-8 grid grid-cols-2 gap-3">
             {details.map((detail) => (
@@ -51,21 +64,42 @@ export function ProductDetail({ product }) {
           </dl>
 
           <div className="mt-8 flex items-center gap-4">
-            <div className="inline-flex min-h-12 items-center rounded-xl border border-shop-outline bg-shop-card">
-              <button type="button" aria-label="Decrease quantity" className="inline-flex size-11 items-center justify-center text-shop-text-variant hover:text-shop-text">
+            <div
+              className={`inline-flex min-h-12 items-center rounded-xl border border-shop-outline bg-shop-card ${
+                soldOut ? "opacity-50" : ""
+              }`}
+            >
+              <button
+                type="button"
+                disabled={soldOut}
+                aria-label="Decrease quantity"
+                className="inline-flex size-11 items-center justify-center text-shop-text-variant hover:text-shop-text disabled:cursor-not-allowed"
+              >
                 <Icon name="remove" className="text-body-lg" />
               </button>
               <span className="w-10 text-center text-title-md font-semibold text-shop-text tabular-nums">1</span>
-              <button type="button" aria-label="Increase quantity" className="inline-flex size-11 items-center justify-center text-shop-text-variant hover:text-shop-text">
+              <button
+                type="button"
+                disabled={soldOut}
+                aria-label="Increase quantity"
+                className="inline-flex size-11 items-center justify-center text-shop-text-variant hover:text-shop-text disabled:cursor-not-allowed"
+              >
                 <Icon name="add" className="text-body-lg" />
               </button>
             </div>
+
+
             <button
               type="button"
-              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-shop-primary px-6 text-label-lg font-label text-shop-on-primary shadow-sm transition-colors hover:bg-shop-primary-hover"
+              disabled={soldOut}
+              className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-6 text-label-lg font-label transition-colors ${
+                soldOut
+                  ? "cursor-not-allowed bg-shop-card-low text-shop-muted"
+                  : "bg-shop-primary text-shop-on-primary shadow-sm hover:bg-shop-primary-hover"
+              }`}
             >
               <Icon name="shopping_bag" className="text-body-lg" />
-              <span>Add to cart</span>
+              <span>{soldOut ? "Sold out" : "Add to cart"}</span>
             </button>
           </div>
 
