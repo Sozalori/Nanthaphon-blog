@@ -1,4 +1,4 @@
-function Bone({ className }) {
+export function Bone({ className }) {
     return (
       <div
         className={`animate-[shimmer_1.5s_linear_infinite] bg-linear-to-r from-shop-card-low via-shop-card-high to-shop-card-low bg-size-[200%_100%] ${className}`}
