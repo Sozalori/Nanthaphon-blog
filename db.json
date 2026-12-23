@@ -14,5 +14,8 @@
     { "id": 2, "name": "[Booster box name]", "set": "[Set code]", "code": "BOX-002", "price": 2490, "stock": 3, "image": "/images/vanguard.jpg" },
     { "id": 3, "name": "[Booster box name]", "set": "[Set code]", "code": "BOX-003", "price": 2490, "stock": 8, "image": "/images/battle-spirits.jpg" },
     { "id": 4, "name": "[Booster box name]", "set": "[Set code]", "code": "BOX-004", "price": 2490, "stock": 2, "image": "/images/vanguard.jpg" }
+  ],
+  "users": [
+    { "id": 1, "name": "Shop Admin", "email": "admin@example.com", "password": "admin1234", "phone": "", "role": "admin" }
   ]
 }

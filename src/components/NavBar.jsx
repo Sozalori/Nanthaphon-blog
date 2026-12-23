@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Icon } from "./Icon";
+import { AuthButtons } from "./AuthButtons";
 
 function CartLink({ cartCount, className }) {
   return (
@@ -17,7 +18,7 @@ function CartLink({ cartCount, className }) {
   );
 }
 
-export function NavBar({ shopName, links, cartCount }) {
+export function NavBar({ shopName, links, cartCount, currentUser, onLogout }) {
   const [text, setText] = useState("");
   const navigate = useNavigate();
 
@@ -71,6 +72,7 @@ export function NavBar({ shopName, links, cartCount }) {
             </NavLink>
           ))}
           <CartLink cartCount={cartCount} className="hidden md:inline-flex" />
+          <AuthButtons currentUser={currentUser} onLogout={onLogout} />
         </nav>
       </div>
     </header>

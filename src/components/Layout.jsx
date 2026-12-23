@@ -4,7 +4,7 @@ import { NavBar } from "./NavBar";
 import { Footer } from "./Footer";
 import { shopInfo, navLinks, footerColumns, socials } from "../data/shop";
 
-export function Layout({ cartCount }) {
+export function Layout({ cartCount, currentUser, onLogout }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export function Layout({ cartCount }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-shop-surface font-body text-shop-text">
-      <NavBar shopName={shopInfo.name} links={navLinks} cartCount={cartCount} />
+      <NavBar shopName={shopInfo.name} links={navLinks} cartCount={cartCount} currentUser={currentUser} onLogout={onLogout} />
       <main className="flex-1">
         <Outlet />
       </main>
