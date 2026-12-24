@@ -16,3 +16,22 @@ export async function loginUser(email, password) {
   const response = await api.get("/users", { params: { email, password } });
   return response.data[0] || null;
 }
+
+export async function emailTakenByOther(email, ownId) {
+  const response = await api.get("/users", { params: { email } });
+  return response.data.some((user) => user.id !== ownId);
+}
+
+export async function updateProfile(id, { name, email, phone }) {
+  const response = await api.patch(`/users/${id}`, { name, email, phone });
+  return response.data;
+}
+
+export async function changePassword(id, currentPassword, newPassword) {
+  const response = await api.get(`/users/${id}`);
+  if (response.data.password !== currentPassword) {
+    return false;
+  }
+  await api.patch(`/users/${id}`, { password: newPassword });
+  return true;
+}

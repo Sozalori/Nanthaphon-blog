@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { HomePage } from "./pages/HomePage";
 import { SinglesPage } from "./pages/SinglesPage";
@@ -9,6 +9,9 @@ import { CartPage } from "./pages/CartPage";
 import { AboutPage } from "./pages/AboutPage";
 import { SignupPage } from "./pages/SignupPage";
 import { LoginPage } from "./pages/LoginPage";
+import { AccountLayout } from "./pages/AccountLayout";
+import { ProfilePage } from "./pages/ProfilePage";
+import { ResetPasswordPage } from "./pages/ResetPasswordPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { categories } from "./data/shop";
 
@@ -63,6 +66,11 @@ function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/login" element={<LoginPage onLogin={login} />} />
+        <Route path="/account" element={<AccountLayout currentUser={currentUser} />}>
+          <Route index element={<Navigate to="profile" replace />} />
+          <Route path="profile" element={<ProfilePage currentUser={currentUser} onUpdateUser={login} />} />
+          <Route path="reset-password" element={<ResetPasswordPage currentUser={currentUser} />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
