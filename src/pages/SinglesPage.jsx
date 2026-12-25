@@ -1,22 +1,26 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CategoryChips } from "../components/CategoryChips";
+import { Icon } from "../components/Icon";
 import { ProductGrid } from "../components/ProductGrid";
 import { ProductStatus } from "../components/ProductStatus";
 import { SkeletonList } from "../components/ProductSkeleton";
 import { useProducts } from "../hooks/useProducts";
+import { games } from "../data/games";
 
 export function SinglesPage({ categories, onAddToCart }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const category = searchParams.get("category") || categories[0];
   const sort = searchParams.get("sort") || "";
   const search = searchParams.get("search") || "";
+  const game = searchParams.get("game") || "";
+  const gameName = games.find((item) => item.slug === game)?.name;
   const [page, setPage] = useState(1);
-  const { items, status, hasMore, retry } = useProducts("singles", { category, search, sort, page, limit: 6 });
+  const { items, status, hasMore, retry } = useProducts("singles", { category, search, sort, game, page, limit: 6 });
 
   useEffect(() => {
     setPage(1);
-  }, [category, sort, search]);
+  }, [category, sort, search, game]);
 
   function updateParam(name, value) {
     const next = new URLSearchParams(searchParams);
@@ -36,7 +40,12 @@ export function SinglesPage({ categories, onAddToCart }) {
     updateParam("sort", event.target.value);
   }
 
-  const title = search ? `Results for "${search}"` : "Singles";
+  let title = "Singles";
+  if (search) {
+    title = `Results for "${search}"`;
+  } else if (gameName) {
+    title = `${gameName} Singles`;
+  }
 
   return (
     <section className="mx-auto max-w-340 px-4 py-8 md:px-8 md:py-10">
@@ -63,11 +72,22 @@ export function SinglesPage({ categories, onAddToCart }) {
             className="min-h-10 rounded-lg border border-shop-outline bg-shop-card px-3 text-body-md text-shop-text focus:border-shop-primary focus:outline-none"
           >
             <option value="">Default</option>
+            <option value="newest">Newest</option>
             <option value="price-asc">Price: low to high</option>
             <option value="price-desc">Price: high to low</option>
           </select>
         </label>
       </div>
+      {gameName && (
+        <div className="mb-4">
+          <span className="inline-flex min-h-9 items-center gap-2 rounded-full bg-shop-primary-container px-3 text-label-lg font-label text-shop-on-primary-container">
+            {gameName}
+            <button type="button" aria-label="Clear game filter" onClick={() => updateParam("game", "")}>
+              <Icon name="close" className="text-body-lg" />
+            </button>
+          </span>
+        </div>
+      )}
       <CategoryChips categories={categories} selected={category} onSelect={changeCategory} />
       <div className="mt-5">
         <ProductGrid products={items} onAddToCart={onAddToCart} />
