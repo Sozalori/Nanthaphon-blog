@@ -1,151 +1,19 @@
 {
   "singles": [
-    {
-      "id": 1,
-      "badge": "Best Seller",
-      "name": "[Card name]",
-      "set": "[Set name]",
-      "code": "SET-001",
-      "language": "EN",
-      "condition": "NM",
-      "rarity": "Rare",
-      "rare": true,
-      "price": 120,
-      "stock": 3,
-      "image": "/images/26RBS03-X03.jpg"
-    },
-    {
-      "id": 2,
-      "badge": "Hot",
-      "name": "[Card name]",
-      "set": "[Set name]",
-      "code": "SET-002",
-      "language": "JP",
-      "condition": "NM",
-      "rarity": "Holo",
-      "rare": false,
-      "price": 85,
-      "stock": 1,
-      "image": "/images/DZ-BT17-010-RRR_29.jpg"
-    },
-    {
-      "id": 3,
-      "badge": "Best Seller",
-      "name": "[Card name]",
-      "set": "[Set name]",
-      "code": "SET-003",
-      "language": "EN",
-      "condition": "NM",
-      "rarity": "Uncommon",
-      "rare": false,
-      "price": 60,
-      "stock": 4,
-      "image": "/images/BS77-X01.jpg"
-    },
-    {
-      "id": 4,
-      "name": "[Card name]",
-      "set": "[Set name]",
-      "code": "SET-004",
-      "language": "TH",
-      "condition": "NM",
-      "rarity": "Common",
-      "rare": false,
-      "price": 15,
-      "stock": 0,
-      "image": "/images/BS77-X01.jpg"
-    },
-    {
-      "id": 5,
-      "badge": "Hot",
-      "name": "[Card name]",
-      "set": "[Set name]",
-      "code": "SET-005",
-      "language": "EN",
-      "condition": "NM",
-      "rarity": "Rare",
-      "rare": true,
-      "price": 240,
-      "stock": 2,
-      "image": "/images/DZ-BT17-010-RRR_29.jpg"
-    },
-    {
-      "id": 6,
-      "name": "[Card name]",
-      "set": "[Set name]",
-      "code": "SET-006",
-      "language": "JP",
-      "condition": "NM",
-      "rarity": "Uncommon",
-      "rare": false,
-      "price": 30,
-      "stock": 6,
-      "image": "/images/26RBS03-X03.jpg"
-    },
-    {
-      "id": 7,
-      "name": "[Card name]",
-      "set": "[Set name]",
-      "code": "SET-007",
-      "language": "JP",
-      "condition": "NM",
-      "rarity": "Holo",
-      "rare": false,
-      "price": 150,
-      "stock": 0,
-      "image": "/images/DZ-BT17-010-RRR_29.jpg"
-    },
-    {
-      "id": 8,
-      "name": "[Card name]",
-      "set": "[Set name]",
-      "code": "SET-008",
-      "language": "EN",
-      "condition": "NM",
-      "rarity": "Common",
-      "rare": false,
-      "price": 10,
-      "stock": 20,
-      "image": "/images/BS77-X01.jpg"
-    }
+    { "id": 1, "badge": "Best Seller", "name": "[Card name]", "game": "battle-spirits", "set": "[Set name]", "code": "SET-001", "language": "EN", "condition": "NM", "rarity": "Rare", "rare": true, "price": 120, "stock": 3, "image": "/images/26RBS03-X03.jpg" },
+    { "id": 2, "badge": "Hot", "name": "[Card name]", "game": "vanguard", "set": "[Set name]", "code": "SET-002", "language": "JP", "condition": "NM", "rarity": "Holo", "rare": false, "price": 85, "stock": 1, "image": "/images/DZ-BT17-010-RRR_29.jpg" },
+    { "id": 3, "badge": "Best Seller", "name": "[Card name]", "game": "battle-spirits", "set": "[Set name]", "code": "SET-003", "language": "EN", "condition": "NM", "rarity": "Uncommon", "rare": false, "price": 60, "stock": 4, "image": "/images/BS77-X01.jpg" },
+    { "id": 4, "name": "[Card name]", "game": "battle-spirits", "set": "[Set name]", "code": "SET-004", "language": "TH", "condition": "NM", "rarity": "Common", "rare": false, "price": 15, "stock": 0, "image": "/images/BS77-X01.jpg" },
+    { "id": 5, "badge": "Hot", "name": "[Card name]", "game": "vanguard", "set": "[Set name]", "code": "SET-005", "language": "EN", "condition": "NM", "rarity": "Rare", "rare": true, "price": 240, "stock": 2, "image": "/images/DZ-BT17-010-RRR_29.jpg" },
+    { "id": 6, "name": "[Card name]", "game": "battle-spirits", "set": "[Set name]", "code": "SET-006", "language": "JP", "condition": "NM", "rarity": "Uncommon", "rare": false, "price": 30, "stock": 6, "image": "/images/26RBS03-X03.jpg" },
+    { "id": 7, "name": "[Card name]", "game": "vanguard", "set": "[Set name]", "code": "SET-007", "language": "JP", "condition": "NM", "rarity": "Holo", "rare": false, "price": 150, "stock": 0, "image": "/images/DZ-BT17-010-RRR_29.jpg" },
+    { "id": 8, "name": "[Card name]", "game": "battle-spirits", "set": "[Set name]", "code": "SET-008", "language": "EN", "condition": "NM", "rarity": "Common", "rare": false, "price": 10, "stock": 20, "image": "/images/BS77-X01.jpg" }
   ],
   "boosters": [
-    {
-      "id": 1,
-      "name": "[Booster box name]",
-      "set": "[Set code]",
-      "code": "BOX-001",
-      "price": 2490,
-      "stock": 5,
-      "image": "/images/battle-spirits.jpg"
-    },
-    {
-      "id": 2,
-      "name": "[Booster box name]",
-      "set": "[Set code]",
-      "code": "BOX-002",
-      "price": 2490,
-      "stock": 3,
-      "image": "/images/vanguard.jpg"
-    },
-    {
-      "id": 3,
-      "name": "[Booster box name]",
-      "set": "[Set code]",
-      "code": "BOX-003",
-      "price": 2490,
-      "stock": 8,
-      "image": "/images/battle-spirits.jpg"
-    },
-    {
-      "id": 4,
-      "name": "[Booster box name]",
-      "set": "[Set code]",
-      "code": "BOX-004",
-      "price": 2490,
-      "stock": 2,
-      "image": "/images/vanguard.jpg"
-    }
+    { "id": 1, "name": "[Booster box name]", "game": "battle-spirits", "set": "[Set code]", "code": "BOX-001", "price": 2490, "stock": 5, "image": "/images/battle-spirits.jpg" },
+    { "id": 2, "name": "[Booster box name]", "game": "vanguard", "set": "[Set code]", "code": "BOX-002", "price": 2490, "stock": 3, "image": "/images/vanguard.jpg" },
+    { "id": 3, "name": "[Booster box name]", "game": "battle-spirits", "set": "[Set code]", "code": "BOX-003", "price": 2490, "stock": 8, "image": "/images/battle-spirits.jpg" },
+    { "id": 4, "name": "[Booster box name]", "game": "vanguard", "set": "[Set code]", "code": "BOX-004", "price": 2490, "stock": 2, "image": "/images/vanguard.jpg" }
   ],
   "users": [
     {

@@ -1,22 +1,50 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Icon } from "../components/Icon";
 import { ProductGrid } from "../components/ProductGrid";
 import { ProductStatus } from "../components/ProductStatus";
 import { SkeletonList } from "../components/ProductSkeleton";
 import { useProducts } from "../hooks/useProducts";
+import { games } from "../data/games";
 
 export function BoxesPage({ onAddToCart }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const game = searchParams.get("game") || "";
+  const gameName = games.find((item) => item.slug === game)?.name;
   const [page, setPage] = useState(1);
-  const { items, status, hasMore, retry } = useProducts("boosters", { page, limit: 6 });
+  const { items, status, hasMore, retry } = useProducts("boosters", { game, page, limit: 6 });
+
+  useEffect(() => {
+    setPage(1);
+  }, [game]);
+
+  function clearGame() {
+    const next = new URLSearchParams(searchParams);
+    next.delete("game");
+    setSearchParams(next);
+  }
 
   return (
     <section className="mx-auto max-w-340 px-4 py-8 md:px-8 md:py-10">
       <div className="mb-5 flex items-center gap-3">
         <span className="h-9 w-1 rounded-full bg-shop-primary" />
         <div>
-          <h1 className="font-headline text-headline-lg-mobile text-shop-text md:text-headline-lg">Booster Boxes</h1>
+          <h1 className="font-headline text-headline-lg-mobile text-shop-text md:text-headline-lg">
+            {gameName ? `${gameName} Boxes` : "Booster Boxes"}
+          </h1>
           <p className="text-body-md text-shop-text-variant">Get your favorite booster boxes today!</p>
         </div>
       </div>
+      {gameName && (
+        <div className="mb-4">
+          <span className="inline-flex min-h-9 items-center gap-2 rounded-full bg-shop-primary-container px-3 text-label-lg font-label text-shop-on-primary-container">
+            {gameName}
+            <button type="button" aria-label="Clear game filter" onClick={clearGame}>
+              <Icon name="close" className="text-body-lg" />
+            </button>
+          </span>
+        </div>
+      )}
       <ProductGrid products={items} variant="box" onAddToCart={onAddToCart} />
       <ProductStatus status={status} itemCount={items.length} onRetry={retry} />
       {status === "loading" && page > 1 && (

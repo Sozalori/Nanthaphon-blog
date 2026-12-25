@@ -12,15 +12,19 @@ const categoryParams = {
 const sortParams = {
   "price-asc": { _sort: "price", _order: "asc" },
   "price-desc": { _sort: "price", _order: "desc" },
+  newest: { _sort: "id", _order: "desc" },
 };
 
-export async function fetchProducts(type, { category, search, sort, page, limit }) {
+export async function fetchProducts(type, { category, search, sort, game, page, limit }) {
   const params = {
     _page: page,
     _limit: limit,
     ...categoryParams[category],
     ...sortParams[sort],
   };
+  if (game) {
+    params.game = game;
+  }
   if (search) {
     params.q = search;
   }
