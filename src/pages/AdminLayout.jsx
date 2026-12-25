@@ -4,10 +4,11 @@ import { Icon } from "../components/Icon";
 import { shopInfo } from "../data/shop";
 
 const items = [
-  { to: "/admin/products", label: "Products", icon: "inventory_2" },
-  { to: "/admin/profile", label: "Profile", icon: "person" },
-  { to: "/admin/reset-password", label: "Reset password", icon: "lock_reset" },
-];
+    { to: "/admin/products", label: "Products", icon: "inventory_2" },
+    { to: "/admin/sets", label: "Sets", icon: "category" },
+    { to: "/admin/profile", label: "Profile", icon: "person" },
+    { to: "/admin/reset-password", label: "Reset password", icon: "lock_reset" },
+  ];
 
 const itemClass =
   "flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-label-lg font-label";

@@ -6,6 +6,7 @@ import { Banner } from "../components/Banner";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { Icon } from "../components/Icon";
 import { fetchProductById } from "../api/products";
+import { fetchSets } from "../api/sets";
 import { codeTaken, createProduct, deleteProduct, updateProduct } from "../api/admin";
 import { games } from "../data/games";
 
@@ -45,12 +46,27 @@ export function ProductFormPage() {
   const isEdit = Boolean(id);
   const [productType, setProductType] = useState(routeType || "singles");
   const [form, setForm] = useState(emptyForm);
+  const [sets, setSets] = useState([]);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
   const [loadStatus, setLoadStatus] = useState(isEdit ? "loading" : "ready");
   const [busy, setBusy] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const isSingle = productType === "singles";
+
+  useEffect(() => {
+    let ignore = false;
+    fetchSets()
+      .then((data) => {
+        if (!ignore) {
+          setSets(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!isEdit) {
@@ -93,13 +109,18 @@ export function ProductFormPage() {
     setMessage("");
   }
 
+  function changeGame(value) {
+    setForm({ ...form, game: value, set: "" });
+    setMessage("");
+  }
+
   function validate() {
     const found = {};
     if (!form.name.trim()) {
       found.name = "Name is required.";
     }
     if (!form.set.trim()) {
-      found.set = "Set is required.";
+      found.set = "Please choose a set.";
     }
     if (!form.code.trim()) {
       found.code = "Code is required.";
@@ -188,6 +209,15 @@ export function ProductFormPage() {
 
   const title = isEdit ? `Edit Product: ${form.name || "..."}` : "Create Product";
 
+  const gameSets = sets.filter((item) => item.game === form.game);
+  const setOptions = [
+    { value: "", label: gameSets.length > 0 ? "Select a set" : "No sets for this game yet" },
+    ...gameSets.map((item) => ({ value: item.code, label: `${item.code} - ${item.name}` })),
+  ];
+  if (form.set && !gameSets.some((item) => item.code === form.set)) {
+    setOptions.push({ value: form.set, label: `${form.set} (not in sets)` });
+  }
+
   return (
     <div className="mx-auto max-w-4xl">
       <Link to="/admin/products" className="inline-flex items-center gap-1.5 text-label-lg font-label text-shop-primary hover:underline">
@@ -229,8 +259,20 @@ export function ProductFormPage() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <FormField label="Name" value={form.name} onChange={(value) => update("name", value)} error={errors.name} placeholder="[Card name]" />
-            <SelectField label="Game" value={form.game} onChange={(value) => update("game", value)} options={gameOptions} />
-            <FormField label="Set" value={form.set} onChange={(value) => update("set", value)} error={errors.set} placeholder="[Set code, e.g. DZ-BT17]" />
+            <SelectField label="Game" value={form.game} onChange={changeGame} options={gameOptions} />
+            <div>
+              <SelectField label="Set" value={form.set} onChange={(value) => update("set", value)} options={setOptions} />
+              {errors.set && <p className="mt-1.5 text-label-md font-label text-red-700">{errors.set}</p>}
+              {gameSets.length === 0 && (
+                <p className="mt-1.5 text-label-md text-shop-text-variant">
+                  No sets for this game yet.{" "}
+                  <Link to="/admin/sets" className="text-shop-primary hover:underline">
+                    Create one first
+                  </Link>
+                  .
+                </p>
+              )}
+            </div>
             <FormField label="Code" value={form.code} onChange={(value) => update("code", value)} error={errors.code} placeholder="[Card or box code]" />
             {isSingle && (
               <>
