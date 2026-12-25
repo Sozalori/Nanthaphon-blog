@@ -8,6 +8,8 @@ import { ProductPage } from "./pages/ProductPage";
 import { CartPage } from "./pages/CartPage";
 import { CheckoutPage } from "./pages/CheckoutPage";
 import { OrderConfirmationPage } from "./pages/OrderConfirmationPage";
+import { MyOrdersPage } from "./pages/MyOrdersPage";
+import { AdminOrdersPage } from "./pages/AdminOrdersPage";
 import { AboutPage } from "./pages/AboutPage";
 import { SignupPage } from "./pages/SignupPage";
 import { LoginPage } from "./pages/LoginPage";
@@ -93,6 +95,7 @@ function App() {
         <Route path="/account" element={<AccountLayout currentUser={currentUser} />}>
           <Route index element={<Navigate to="profile" replace />} />
           <Route path="profile" element={<ProfilePage currentUser={currentUser} onUpdateUser={login} />} />
+          <Route path="orders" element={<MyOrdersPage currentUser={currentUser} />} />
           <Route path="reset-password" element={<ResetPasswordPage currentUser={currentUser} />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
@@ -104,6 +107,7 @@ function App() {
         <Route path="products/new" element={<ProductFormPage />} />
         <Route path="products/:type/:id/edit" element={<ProductFormPage />} />
         <Route path="sets" element={<AdminSetsPage />} />
+        <Route path="orders" element={<AdminOrdersPage />} />
         <Route path="profile" element={<AdminProfilePage currentUser={currentUser} onUpdateUser={login} />} />
         <Route path="reset-password" element={<AdminResetPasswordPage currentUser={currentUser} />} />
       </Route>
