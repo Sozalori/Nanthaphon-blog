@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchProducts } from "../api/products";
 
-export function useProducts(type, { category, search, sort, game, page = 1, limit = 6 }) {
+export function useProducts(type, { category, search, sort, game, setCode, page = 1, limit = 6 }) {
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
   const [status, setStatus] = useState("loading");
@@ -13,7 +13,7 @@ export function useProducts(type, { category, search, sort, game, page = 1, limi
     async function load() {
       setStatus("loading");
       try {
-        const result = await fetchProducts(type, { category, search, sort, game, page, limit });
+        const result = await fetchProducts(type, { category, search, sort, game, setCode, page, limit });
         if (ignore) {
           return;
         }
@@ -32,7 +32,7 @@ export function useProducts(type, { category, search, sort, game, page = 1, limi
     return () => {
       ignore = true;
     };
-  }, [type, category, search, sort, game, page, limit, reloadKey]);
+  }, [type, category, search, sort, game, setCode, page, limit, reloadKey]);
 
   return {
     items,

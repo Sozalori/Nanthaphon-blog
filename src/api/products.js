@@ -15,7 +15,7 @@ const sortParams = {
   newest: { _sort: "id", _order: "desc" },
 };
 
-export async function fetchProducts(type, { category, search, sort, game, page, limit }) {
+export async function fetchProducts(type, { category, search, sort, game, setCode, page, limit }) {
   const params = {
     _page: page,
     _limit: limit,
@@ -25,6 +25,9 @@ export async function fetchProducts(type, { category, search, sort, game, page, 
   };
   if (game) {
     params.game = game;
+  }
+  if (setCode) {
+    params.set = setCode;
   }
   if (search) {
     params.q = search;
