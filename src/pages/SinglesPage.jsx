@@ -4,6 +4,7 @@ import { CategoryChips } from "../components/CategoryChips";
 import { Icon } from "../components/Icon";
 import { ProductGrid } from "../components/ProductGrid";
 import { ProductStatus } from "../components/ProductStatus";
+import { SetFilter } from "../components/SetFilter";
 import { SkeletonList } from "../components/ProductSkeleton";
 import { useProducts } from "../hooks/useProducts";
 import { games } from "../data/games";
@@ -14,13 +15,14 @@ export function SinglesPage({ categories, onAddToCart }) {
   const sort = searchParams.get("sort") || "";
   const search = searchParams.get("search") || "";
   const game = searchParams.get("game") || "";
+  const setCode = searchParams.get("set") || "";
   const gameName = games.find((item) => item.slug === game)?.name;
   const [page, setPage] = useState(1);
-  const { items, status, hasMore, retry } = useProducts("singles", { category, search, sort, game, page, limit: 6 });
+  const { items, status, hasMore, retry } = useProducts("singles", { category, search, sort, game, setCode, page, limit: 6 });
 
   useEffect(() => {
     setPage(1);
-  }, [category, sort, search, game]);
+  }, [category, sort, search, game, setCode]);
 
   function updateParam(name, value) {
     const next = new URLSearchParams(searchParams);
@@ -43,6 +45,8 @@ export function SinglesPage({ categories, onAddToCart }) {
   let title = "Singles";
   if (search) {
     title = `Results for "${search}"`;
+  } else if (setCode) {
+    title = `${setCode} Singles`;
   } else if (gameName) {
     title = `${gameName} Singles`;
   }
@@ -88,6 +92,9 @@ export function SinglesPage({ categories, onAddToCart }) {
           </span>
         </div>
       )}
+      <div className="mb-4">
+        <SetFilter />
+      </div>
       <CategoryChips categories={categories} selected={category} onSelect={changeCategory} />
       <div className="mt-5">
         <ProductGrid products={items} onAddToCart={onAddToCart} />

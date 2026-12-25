@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { ProductGrid } from "../components/ProductGrid";
 import { ProductStatus } from "../components/ProductStatus";
+import { SetFilter } from "../components/SetFilter";
 import { SkeletonList } from "../components/ProductSkeleton";
 import { useProducts } from "../hooks/useProducts";
 import { games } from "../data/games";
@@ -10,13 +11,14 @@ import { games } from "../data/games";
 export function BoxesPage({ onAddToCart }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const game = searchParams.get("game") || "";
+  const setCode = searchParams.get("set") || "";
   const gameName = games.find((item) => item.slug === game)?.name;
   const [page, setPage] = useState(1);
-  const { items, status, hasMore, retry } = useProducts("boosters", { game, page, limit: 6 });
+  const { items, status, hasMore, retry } = useProducts("boosters", { game, setCode, page, limit: 6 });
 
   useEffect(() => {
     setPage(1);
-  }, [game]);
+  }, [game, setCode]);
 
   function clearGame() {
     const next = new URLSearchParams(searchParams);
@@ -24,14 +26,19 @@ export function BoxesPage({ onAddToCart }) {
     setSearchParams(next);
   }
 
+  let title = "Booster Boxes";
+  if (setCode) {
+    title = `${setCode} Boxes`;
+  } else if (gameName) {
+    title = `${gameName} Boxes`;
+  }
+
   return (
     <section className="mx-auto max-w-340 px-4 py-8 md:px-8 md:py-10">
       <div className="mb-5 flex items-center gap-3">
         <span className="h-9 w-1 rounded-full bg-shop-primary" />
         <div>
-          <h1 className="font-headline text-headline-lg-mobile text-shop-text md:text-headline-lg">
-            {gameName ? `${gameName} Boxes` : "Booster Boxes"}
-          </h1>
+          <h1 className="font-headline text-headline-lg-mobile text-shop-text md:text-headline-lg">{title}</h1>
           <p className="text-body-md text-shop-text-variant">Get your favorite booster boxes today!</p>
         </div>
       </div>
@@ -45,6 +52,9 @@ export function BoxesPage({ onAddToCart }) {
           </span>
         </div>
       )}
+      <div className="mb-4">
+        <SetFilter />
+      </div>
       <ProductGrid products={items} variant="box" onAddToCart={onAddToCart} />
       <ProductStatus status={status} itemCount={items.length} onRetry={retry} />
       {status === "loading" && page > 1 && (
