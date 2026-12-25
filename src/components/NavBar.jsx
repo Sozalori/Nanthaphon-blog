@@ -29,7 +29,7 @@ export function NavBar({ shopName, links, cartCount, currentUser, onLogout }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-shop-outline bg-shop-card">
+    <header className="sticky top-0 z-40 border-b border-shop-outline bg-shop-card">
       <div className="mx-auto flex max-w-340 flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:gap-6 md:px-8">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex min-h-11 items-center gap-2.5 font-display text-title-lg text-shop-text">
@@ -71,9 +71,12 @@ export function NavBar({ shopName, links, cartCount, currentUser, onLogout }) {
               {link}
             </NavLink>
           ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
           <CartLink cartCount={cartCount} className="hidden md:inline-flex" />
           <AuthButtons currentUser={currentUser} onLogout={onLogout} />
-        </nav>
+        </div>
       </div>
     </header>
   );
