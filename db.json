@@ -126,6 +126,12 @@
       "status": "published"
     }
   ],
+  "sets": [
+  { "id": 1, "code": "BS77", "name": "Battle Spirits BS77", "game": "battle-spirits", "releaseDate": "" },
+  { "id": 2, "code": "26RBS03", "name": "Battle Spirits 26RBS03", "game": "battle-spirits", "releaseDate": "" },
+  { "id": 3, "code": "DZ-BT17", "name": "Vanguard DZ-BT17", "game": "vanguard", "releaseDate": "" },
+  { "id": 4, "code": "DZ-BT16", "name": "Vanguard DZ-BT16", "game": "vanguard", "releaseDate": "" }
+],
   "boosters": [
     {
       "id": 1,

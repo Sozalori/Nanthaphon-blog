@@ -15,6 +15,7 @@ import { ResetPasswordPage } from "./pages/ResetPasswordPage";
 import { AdminLayout } from "./pages/AdminLayout";
 import { AdminProductsPage } from "./pages/AdminProductsPage";
 import { ProductFormPage } from "./pages/ProductFormPage";
+import { AdminSetsPage } from "./pages/AdminSetsPage";
 import { AdminProfilePage, AdminResetPasswordPage } from "./pages/AdminAccountPages";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { categories } from "./data/shop";
@@ -83,6 +84,7 @@ function App() {
         <Route path="products" element={<AdminProductsPage />} />
         <Route path="products/new" element={<ProductFormPage />} />
         <Route path="products/:type/:id/edit" element={<ProductFormPage />} />
+        <Route path="sets" element={<AdminSetsPage />} />
         <Route path="profile" element={<AdminProfilePage currentUser={currentUser} onUpdateUser={login} />} />
         <Route path="reset-password" element={<AdminResetPasswordPage currentUser={currentUser} />} />
       </Route>
