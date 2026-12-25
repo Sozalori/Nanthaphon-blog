@@ -6,6 +6,8 @@ import { SinglesPage } from "./pages/SinglesPage";
 import { BoxesPage } from "./pages/BoxesPage";
 import { ProductPage } from "./pages/ProductPage";
 import { CartPage } from "./pages/CartPage";
+import { CheckoutPage } from "./pages/CheckoutPage";
+import { OrderConfirmationPage } from "./pages/OrderConfirmationPage";
 import { AboutPage } from "./pages/AboutPage";
 import { SignupPage } from "./pages/SignupPage";
 import { LoginPage } from "./pages/LoginPage";
@@ -57,6 +59,10 @@ function App() {
     setCartItems(cartItems.filter((item) => item.product.code !== code));
   }
 
+  function clearCart() {
+    setCartItems([]);
+  }
+
   function login(user) {
     const safeUser = { id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role };
     setCurrentUser(safeUser);
@@ -79,6 +85,8 @@ function App() {
         <Route path="/singles/:productId" element={<ProductPage type="singles" onAddToCart={addToCart} />} />
         <Route path="/boxes/:productId" element={<ProductPage type="boosters" onAddToCart={addToCart} />} />
         <Route path="/cart" element={<CartPage items={cartItems} onRemove={removeFromCart} />} />
+        <Route path="/checkout" element={<CheckoutPage items={cartItems} currentUser={currentUser} onOrderPlaced={clearCart} />} />
+        <Route path="/order-confirmation/:orderId" element={<OrderConfirmationPage currentUser={currentUser} />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/login" element={<LoginPage onLogin={login} />} />
