@@ -83,13 +83,12 @@ export function CartPage({ items, onRemove }) {
             <span className="text-label-lg font-label text-shop-text">Total</span>
             <span className="text-title-lg font-semibold text-shop-text tabular-nums">฿{subtotal.toLocaleString()}</span>
           </div>
-          <button
-            type="button"
-            disabled
-            className="mt-5 inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-full bg-shop-card-high text-label-lg font-label text-shop-muted"
+          <Link
+            to="/checkout"
+            className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-shop-primary text-label-lg font-label text-shop-on-primary hover:bg-shop-primary-hover"
           >
-            Checkout (coming soon)
-          </button>
+            Checkout
+          </Link>
           <Link
             to="/singles"
             className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-shop-outline text-label-lg font-label text-shop-text hover:border-shop-primary hover:text-shop-primary"
