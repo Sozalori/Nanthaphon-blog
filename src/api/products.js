@@ -21,6 +21,7 @@ export async function fetchProducts(type, { category, search, sort, game, page, 
     _limit: limit,
     ...categoryParams[category],
     ...sortParams[sort],
+    status_ne: "draft",
   };
   if (game) {
     params.game = game;
