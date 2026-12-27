@@ -10,6 +10,7 @@ import { CheckoutPage } from "./pages/CheckoutPage";
 import { OrderConfirmationPage } from "./pages/OrderConfirmationPage";
 import { MyOrdersPage } from "./pages/MyOrdersPage";
 import { AdminOrdersPage } from "./pages/AdminOrdersPage";
+import { AdminNotificationsPage } from "./pages/AdminNotificationsPage";
 import { AboutPage } from "./pages/AboutPage";
 import { SignupPage } from "./pages/SignupPage";
 import { LoginPage } from "./pages/LoginPage";
@@ -108,6 +109,7 @@ function App() {
         <Route path="products/:type/:id/edit" element={<ProductFormPage />} />
         <Route path="sets" element={<AdminSetsPage />} />
         <Route path="orders" element={<AdminOrdersPage />} />
+        <Route path="notifications" element={<AdminNotificationsPage />} />
         <Route path="profile" element={<AdminProfilePage currentUser={currentUser} onUpdateUser={login} />} />
         <Route path="reset-password" element={<AdminResetPasswordPage currentUser={currentUser} />} />
       </Route>
