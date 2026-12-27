@@ -3,6 +3,7 @@ import { Icon } from "../components/Icon";
 
 const tabs = [
   { to: "/account/profile", label: "Profile", icon: "person" },
+  { to: "/account/orders", label: "My orders", icon: "receipt_long" },
   { to: "/account/reset-password", label: "Reset password", icon: "lock_reset" },
 ];
 

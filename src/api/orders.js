@@ -67,3 +67,18 @@ export async function fetchOrderById(id) {
   const response = await api.get(`/orders/${id}`);
   return response.data;
 }
+
+export async function fetchMyOrders(userId) {
+    const response = await api.get("/orders", { params: { userId, _sort: "id", _order: "desc" } });
+    return response.data;
+  }
+  
+  export async function fetchAllOrders() {
+    const response = await api.get("/orders", { params: { _sort: "id", _order: "desc" } });
+    return response.data;
+  }
+  
+  export async function updateOrderStatus(id, status) {
+    const response = await api.patch(`/orders/${id}`, { status });
+    return response.data;
+  }
