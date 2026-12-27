@@ -1,19 +1,22 @@
-import { useState } from "react";
-import { Link, Navigate, NavLink, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, Navigate, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { shopInfo } from "../data/shop";
+import { fetchUnreadCount } from "../api/notifications";
 
 const items = [
-    { to: "/admin/products", label: "Products", icon: "inventory_2" },
-    { to: "/admin/sets", label: "Sets", icon: "category" },
-    { to: "/admin/profile", label: "Profile", icon: "person" },
-    { to: "/admin/reset-password", label: "Reset password", icon: "lock_reset" },
-  ];
+  { to: "/admin/products", label: "Products", icon: "inventory_2" },
+  { to: "/admin/orders", label: "Orders", icon: "receipt_long" },
+  { to: "/admin/sets", label: "Sets", icon: "category" },
+  { to: "/admin/notifications", label: "Notifications", icon: "notifications" },
+  { to: "/admin/profile", label: "Profile", icon: "person" },
+  { to: "/admin/reset-password", label: "Reset password", icon: "lock_reset" },
+];
 
 const itemClass =
   "flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-label-lg font-label";
 
-function Sidebar({ onNavigate, onLogout }) {
+function Sidebar({ onNavigate, onLogout, unread }) {
   return (
     <div className="flex h-full flex-col bg-shop-card p-4">
       <div className="flex items-center gap-2.5 px-2 pb-4">
@@ -41,6 +44,11 @@ function Sidebar({ onNavigate, onLogout }) {
           >
             <Icon name={item.icon} className="text-body-lg" />
             {item.label}
+            {item.to === "/admin/notifications" && unread > 0 && (
+              <span className="ml-auto flex min-w-5 items-center justify-center rounded-full bg-shop-primary px-1.5 text-label-md font-label text-shop-on-primary">
+                {unread}
+              </span>
+            )}
           </NavLink>
         ))}
       </nav>
@@ -60,6 +68,32 @@ function Sidebar({ onNavigate, onLogout }) {
 
 export function AdminLayout({ currentUser, onLogout }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [unread, setUnread] = useState(0);
+  const location = useLocation();
+  const isAdmin = Boolean(currentUser) && currentUser.role === "admin";
+
+  useEffect(() => {
+    if (!isAdmin) {
+      return;
+    }
+    let ignore = false;
+    fetchUnreadCount()
+      .then((count) => {
+        if (!ignore) {
+          setUnread(count);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, [isAdmin, location.pathname]);
+
+  function refreshUnread() {
+    fetchUnreadCount()
+      .then(setUnread)
+      .catch(() => {});
+  }
 
   if (!currentUser) {
     return <Navigate to="/login" replace />;
@@ -74,13 +108,13 @@ export function AdminLayout({ currentUser, onLogout }) {
   return (
     <div className="min-h-screen bg-shop-surface font-body text-shop-text md:grid md:grid-cols-[16rem_1fr]">
       <aside className="sticky top-0 hidden h-screen border-r border-shop-outline md:block">
-        <Sidebar onLogout={onLogout} />
+        <Sidebar onLogout={onLogout} unread={unread} />
       </aside>
 
       {menuOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
           <div className="h-full w-64 border-r border-shop-outline shadow-lg">
-            <Sidebar onNavigate={() => setMenuOpen(false)} onLogout={onLogout} />
+            <Sidebar onNavigate={() => setMenuOpen(false)} onLogout={onLogout} unread={unread} />
           </div>
           <button type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} className="flex-1 bg-black/40" />
         </div>
@@ -101,7 +135,7 @@ export function AdminLayout({ currentUser, onLogout }) {
           </span>
         </header>
         <main className="px-4 py-6 md:px-8">
-          <Outlet />
+          <Outlet context={{ refreshUnread }} />
         </main>
       </div>
     </div>
