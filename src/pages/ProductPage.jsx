@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ProductDetail } from "../components/ProductDetail";
 import { Bone } from "../components/ProductSkeleton";
 import { Icon } from "../components/Icon";
+import { RecentlyViewed } from "../components/RecentlyViewed";
 import { fetchProductById } from "../api/products";
 
 export function ProductPage({ type, onAddToCart }) {
@@ -39,7 +40,12 @@ export function ProductPage({ type, onAddToCart }) {
   const isBox = type === "boosters";
 
   if (status === "success") {
-    return <ProductDetail product={product} isBox={isBox} onAddToCart={onAddToCart} />;
+    return (
+      <>
+        <ProductDetail product={product} isBox={isBox} onAddToCart={onAddToCart} />
+        <RecentlyViewed type={type} />
+      </>
+    );
   }
 
   if (status === "error") {
