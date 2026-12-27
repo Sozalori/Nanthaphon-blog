@@ -1,4 +1,5 @@
 import axios from "axios";
+import { createNotification } from "./notifications";
 
 const api = axios.create({ baseURL: "http://localhost:3001" });
 
@@ -9,6 +10,11 @@ export async function emailExists(email) {
 
 export async function registerUser({ name, email, password }) {
   const response = await api.post("/users", { name, email, password, phone: "", role: "member" });
+  await createNotification({
+    type: "new_member",
+    message: `New member signed up: ${name}`,
+    link: "",
+  });
   return response.data;
 }
 
